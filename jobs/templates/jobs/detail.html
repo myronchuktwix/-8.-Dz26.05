@@ -1,0 +1,16 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+<body>
+    <div class="detail-card">
+        <h1>{{ job.title }}</h1>
+        <p><strong>Компанія:</strong> {{ job.company }}</p>
+        <p><strong>Зарплата:</strong> {{ job.salary }}</p>
+        <p><strong>Опис:</strong> {{ job.desc }}</p>
+        <a href="{% url 'index' %}" class="btn back">Назад</a>
+    </div>
+</body>
+</html>

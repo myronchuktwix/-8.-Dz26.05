@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+    <title>Пошук роботи</title>
+</head>
+<body>
+    <h1>Вакансії</h1>
+    <div class="job-list">
+        {% for job in jobs %}
+            <div class="card">
+                <h2>{{ job.title }}</h2>
+                <p>🏢Компанія: {{ job.company }}</p>
+                <p>💰Зарплата: {{ job.salary }}</p>
+                <a href="{% url 'detail' job.id %}" class="btn">Детальніше</a>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
